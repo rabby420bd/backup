@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_vertical">
+
+    <!-- ধাপ ১: PIN -->
+    <LinearLayout
+        android:id="@+id/pinSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/pinInstructionText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PIN দিন"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/pinInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="numberPassword"
+            android:hint="৪-৬ সংখ্যার PIN"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/pinSubmitButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="সাবমিট" />
+    </LinearLayout>
+
+    <!-- ধাপ ২: টোকেন এডিট (PIN সঠিক হলে দেখা যাবে) -->
+    <LinearLayout
+        android:id="@+id/tokenSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:layout_marginTop="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="বট টোকেন পরিবর্তন করুন"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/tokenInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="নতুন বট টোকেন"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/saveTokenButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="টোকেন সেভ করুন" />
+    </LinearLayout>
+
+</LinearLayout>

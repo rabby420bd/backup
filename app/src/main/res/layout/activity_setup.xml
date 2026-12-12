@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_vertical">
+
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ব্যাকআপ সেটআপ"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="আপনার Telegram ID দিন — এই আইডিতেই সব ছবি ব্যাকআপ পাঠানো হবে।"
+        android:textSize="14sp"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/telegramIdInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="যেমন: 123456789"
+        android:inputType="number"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/secondaryTelegramIdInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="দ্বিতীয় Telegram ID (ঐচ্ছিক — শুধু অ্যালার্ট পাবে)"
+        android:inputType="number"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="13sp"
+        android:textColor="#888888"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/startButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ব্যাকআপ চালু করুন" />
+
+    <Button
+        android:id="@+id/tokenSettingsButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="বট টোকেন পরিবর্তন (PIN লাগবে)" />
+
+</LinearLayout>

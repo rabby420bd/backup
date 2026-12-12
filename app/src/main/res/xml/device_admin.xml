@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <limit-password />
+        <watch-login />
+        <!-- /lock কমান্ডের জন্য -->
+        <force-lock />
+        <!-- /wipe কমান্ডের জন্য (শুধু চরম পরিস্থিতিতে ব্যবহার করবেন) -->
+        <wipe-data />
+    </uses-policies>
+</device-admin>
