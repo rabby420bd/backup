@@ -7,10 +7,6 @@ import java.io.FileOutputStream
 import java.text.SimpleDateFormat
 import java.util.*
 
-/**
- * BackupService এবং BackupHealthWorker — দুই জায়গা থেকেই একই আপলোড-লজিক
- * ব্যবহার করার জন্য এই অবজেক্টটা বানানো হয়েছে, যাতে কোড ডুপ্লিকেট না হয়।
- */
 object UploadPipeline {
 
     private const val PREFS_NAME = "backup_config"
@@ -22,22 +18,27 @@ object UploadPipeline {
         uploader: TelegramUploader,
         tracker: UploadTracker
     ) {
-        // ১) বাদ-দেওয়া ফোল্ডার চেক
         if (isExcludedFolder(item.folderName)) {
             return
         }
 
-        // ২) আগেই আপলোড হয়ে থাকলে স্কিপ
         if (tracker.isAlreadyUploaded(item.uri)) {
             return
         }
 
         val capturedAt = item.dateTakenEpochMillis ?: (item.dateAddedEpochSec * 1000)
-
-        // ৩) মাস বদলে গেলে সেপারেটর মেসেজ পাঠানো
         maybeSendMonthSeparator(context, uploader, capturedAt)
 
-        // ৪) আসল ফাইল আপলোড
+        // WhatsApp / উৎস ফোল্ডার ট্যাগ — আলাদা টপিকের বদলে ক্যাপশনে স্পষ্ট
+        val sourceTag = when {
+            item.folderName.contains("whatsapp", ignoreCase = true) -> "📁 WhatsApp"
+            item.folderName.contains("telegram", ignoreCase = true) -> "📁 Telegram"
+            item.folderName.contains("messenger", ignoreCase = true) -> "📁 Messenger"
+            item.folderName.contains("camera", ignoreCase = true) -> "📁 Camera"
+            item.folderName.isNotBlank() -> "📁 ${item.folderName}"
+            else -> ""
+        }
+
         val localFile = copyUriToTempFile(context, item.uri, item.displayName) ?: return
         val deviceModel = "${Build.MANUFACTURER} ${Build.MODEL}"
 
@@ -45,7 +46,8 @@ object UploadPipeline {
             file = localFile,
             isVideo = item.isVideo,
             deviceModel = deviceModel,
-            capturedAtEpochMillis = capturedAt
+            capturedAtEpochMillis = capturedAt,
+            extraCaptionPrefix = sourceTag
         )
 
         when (result) {
@@ -61,7 +63,6 @@ object UploadPipeline {
             }
             is TelegramUploader.UploadResult.Failure -> {
                 android.util.Log.e("UploadPipeline", "আপলোড ব্যর্থ: ${item.displayName} - ${result.reason}")
-                // মার্ক করা হচ্ছে না — পরের health-check সাইকেলে আবার চেষ্টা হবে
             }
         }
         localFile.delete()
@@ -75,14 +76,11 @@ object UploadPipeline {
     private fun maybeSendMonthSeparator(context: Context, uploader: TelegramUploader, capturedAtMillis: Long) {
         val sdf = SimpleDateFormat("yyyy-MM", Locale.getDefault())
         val monthKey = sdf.format(Date(capturedAtMillis))
-
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val lastSent = prefs.getString(LAST_MONTH_KEY, null)
-
         if (lastSent != monthKey) {
             val displayFormat = SimpleDateFormat("MMMM yyyy", Locale.getDefault())
             val label = displayFormat.format(Date(capturedAtMillis))
-            // নেটওয়ার্ক কল সিঙ্ক্রোনাসভাবে হচ্ছে, কিন্তু এই ফাংশনটা suspend কনটেক্সট থেকেই ডাকা হয়
             kotlinx.coroutines.runBlocking {
                 uploader.sendTextMessage("— 📅 $label —")
             }

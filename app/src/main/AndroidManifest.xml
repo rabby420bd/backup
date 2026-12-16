@@ -9,36 +9,37 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- POST_NOTIFICATIONS ইচ্ছাকৃতভাবে ডিক্লেয়ার করা হয়নি — অ্যাপ কখনো এই পারমিশন চাইবে না -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <!-- নতুন অ্যাপ ইনস্টল হলে তার নাম (label) দেখতে Android 11+ এ এটা দরকার -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
     <application
-        android:label="System Sync"
+        android:label="@string/app_name"
         android:icon="@drawable/ic_launcher"
         android:allowBackup="false"
         android:theme="@style/Theme.TelegramBackupApp">
 
-        <!--
-            আইকন স্বাভাবিকভাবে দৃশ্যমান থাকবে (Play নীতিমালা মেনে)।
-            সুরক্ষা আসছে Device Admin এর মাধ্যমে: অ্যাপ আনইনস্টল করতে
-            গেলে আগে Device Admin deactivate করতে হবে, যেটা Settings থেকে
-            PIN/পাসওয়ার্ড দিয়ে করতে হয় — ছোট বাচ্চার পক্ষে কার্যত সম্ভব না।
-        -->
         <activity
             android:name=".SetupActivity"
-            android:exported="true">
+            android:exported="true"
+            android:excludeFromRecents="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -47,7 +48,8 @@
 
         <activity
             android:name=".TokenSettingsActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:excludeFromRecents="true" />
 
         <receiver
             android:name=".BackupDeviceAdminReceiver"
@@ -76,56 +78,44 @@
             android:exported="false"
             android:foregroundServiceType="location" />
 
-        <receiver
-            android:name=".SimChangeReceiver"
-            android:exported="true">
+        <service
+            android:name=".RingService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <receiver android:name=".SimChangeReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.SIM_STATE_CHANGED" />
             </intent-filter>
         </receiver>
 
-        <receiver
-            android:name=".PowerOffReceiver"
-            android:exported="true">
+        <receiver android:name=".PowerOffReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.ACTION_SHUTDOWN" />
                 <action android:name="android.intent.action.QUICKBOOT_POWEROFF" />
             </intent-filter>
         </receiver>
 
-        <receiver
-            android:name=".BatteryAlertReceiver"
-            android:exported="true">
+        <receiver android:name=".BatteryAlertReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BATTERY_LOW" />
             </intent-filter>
         </receiver>
 
-        <receiver
-            android:name=".UsbConnectReceiver"
-            android:exported="true">
+        <receiver android:name=".UsbConnectReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
             </intent-filter>
         </receiver>
-        <receiver
-            android:name=".AppInstallReceiver"
-            android:exported="true">
+
+        <receiver android:name=".AppInstallReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.PACKAGE_ADDED" />
                 <data android:scheme="package" />
             </intent-filter>
         </receiver>
 
-        <!--
-            WifiChangeReceiver এখানে ডিক্লেয়ার করা হয়নি — NETWORK_STATE_CHANGED_ACTION
-            Android 8+ এ manifest-declared রিসিভারে নির্ভরযোগ্যভাবে আসে না। এটা
-            BackupService এর মধ্যে রানটাইমে (dynamically) রেজিস্টার করা হচ্ছে।
-        -->
-
-        <receiver
-            android:name=".BootReceiver"
-            android:exported="true">
+        <receiver android:name=".BootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
@@ -137,6 +127,18 @@
             android:permission="android.permission.BROADCAST_SMS">
             <intent-filter android:priority="999">
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".PhoneCallReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".BluetoothAlertReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
             </intent-filter>
         </receiver>
 
