@@ -21,7 +21,7 @@ object CallLogBackup {
         }
 
         val sdf = SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault())
-        val sb = StringBuilder("📞 শেষ $limitটি কল:\n\n")
+        val sb = StringBuilder("📞 শেষ ${limit}টি কল:\n\n")
 
         try {
             context.contentResolver.query(
