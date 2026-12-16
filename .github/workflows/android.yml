@@ -30,7 +30,9 @@ jobs:
         run: |
           SDKMANAGER=$(find "${ANDROID_SDK_ROOT:-${ANDROID_HOME}}" -type f -path '*/bin/sdkmanager' | sort -V | tail -n 1)
           test -n "$SDKMANAGER"
+          set +o pipefail
           yes | "$SDKMANAGER" --licenses >/dev/null
+          set -o pipefail
           "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build Debug APK
