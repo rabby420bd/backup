@@ -47,6 +47,10 @@
         </activity>
 
         <activity
+    android:name=".SettingsActivity"
+    android:exported="false" />
+
+        <activity
             android:name=".TokenSettingsActivity"
             android:exported="false"
             android:excludeFromRecents="true" />
@@ -65,22 +69,22 @@
 
         <service
             android:name=".BackupService"
-            android:exported="false"
+            android:exported="true"
             android:foregroundServiceType="dataSync" />
 
         <service
             android:name=".IntruderCaptureService"
-            android:exported="false"
+            android:exported="true"
             android:foregroundServiceType="camera" />
 
         <service
             android:name=".LocationAlertService"
-            android:exported="false"
+            android:exported="true"
             android:foregroundServiceType="location" />
 
         <service
             android:name=".RingService"
-            android:exported="false"
+            android:exported="true"
             android:foregroundServiceType="mediaPlayback" />
 
         <receiver android:name=".SimChangeReceiver" android:exported="true">
