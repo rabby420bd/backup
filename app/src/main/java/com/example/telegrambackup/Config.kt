@@ -11,7 +11,7 @@ import android.content.Context
  * যাতে সোর্স কোডে সরাসরি টোকেন না থাকে এবং ভুলে GitHub এ পুশ না হয়।
  */
 object Config {
-    const val BOT_TOKEN: String = "9234609939:AAEujlVfN7MQM6KykgEvCEada2jx51NXGAw"
+    const val BOT_TOKEN: String = ""
 
     /**
      * আসল টোকেন এখান থেকে নিন — কোথাও সরাসরি BOT_TOKEN ব্যবহার করবেন না।
