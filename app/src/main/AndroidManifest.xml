@@ -33,7 +33,7 @@
     <application
         android:label="@string/app_name"
         android:icon="@drawable/ic_launcher"
-        android:allowBackup="false"
+        android:allowBackup="true"
         android:theme="@style/Theme.TelegramBackupApp">
 
         <activity
